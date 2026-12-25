@@ -1,0 +1,40 @@
+# Python & Virtual Environment
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Environment & Secrets
+.env
+.env.*
+!.env.example
+
+# Raw / Processed Datasets & Personal Telemetry (NEVER commit to public GitHub)
+data/original/*
+!data/original/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+data/events/*
+!data/events/.gitkeep
+data/evaluation/*
+!data/evaluation/.gitkeep
+
+# Local Personal ML Models (user-specific, never commit)
+backend/models/personal/*
+!backend/models/personal/.gitkeep
+
+# Keep optional general_v1 manifest/artifacts explicitly controlled
+# (Uncomment below if moving general model bundles to GitHub Releases)
+# backend/models/general/*
+# !backend/models/general/.gitkeep
+
+# OS & Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuro YouTube Classifier — Live Demo</title>
+    <link rel="stylesheet" href="/dashboard/static/dashboard.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="topbar">
+        <div>
+          <h1>Live Classifier Demo</h1>
+          <p class="subtitle">Test any YouTube title • Two-layer decision: General 3-Class Model + Personal Policy</p>
+        </div>
+        <div class="topbar-actions">
+          <span id="demoModelPill" class="pill">Checking model...</span>
+          <a href="/dashboard" class="btn btn-secondary">Dashboard</a>
+          <a href="/docs" class="btn btn-link">API Docs</a>
+        </div>
+      </header>
+
+      <section class="card demo-input-card">
+        <form id="demoForm" class="demo-form">
+          <div class="form-row">
+            <label for="titleInput" class="small muted">YouTube Video Title *</label>
+            <input
+              id="titleInput"
+              class="text-input"
+              type="text"
+              maxlength="300"
+              required
+              placeholder="e.g. Build an AI Agent using Python and LangGraph Full Tutorial"
+            />
+          </div>
+          <div class="two-col">
+            <div class="form-row">
+              <label for="channelInput" class="small muted">Channel (optional — not used as ML feature)</label>
+              <input id="channelInput" class="text-input" type="text" maxlength="200" placeholder="e.g. Example Channel" />
+            </div>
+            <div class="form-row">
+              <label for="videoIdInput" class="small muted">Video ID (optional — auto-generated for demo)</label>
+              <input id="videoIdInput" class="text-input" type="text" maxlength="64" placeholder="Auto-generated if blank" />
+            </div>
+          </div>
+          <div class="demo-submit-row">
+            <button type="submit" id="classifyBtn" class="btn btn-primary">Classify Video</button>
+            <span id="demoStatus" class="muted small"></span>
+          </div>
+        </form>
+
+        <div class="preset-block">
+          <span class="small muted">Quick presets:</span>
+          <div id="presetChips" class="chip-row"></div>
+        </div>
+      </section>
+
+      <section id="resultCard" class="card hidden">
+        <div class="two-col">
+          <div>
+            <span class="small muted">Layer 1 — General 3-Class Content Model</span>
+            <div class="demo-headline">
+              <span id="resCategory" class="badge badge-good">—</span>
+              <strong id="resConfidence" class="demo-conf">—</strong>
+            </div>
+            <div id="resProbBars" class="bars demo-bars"></div>
+          </div>
+
+          <div class="demo-decision-panel">
+            <span class="small muted">Layer 2 — Personal Productivity Decision</span>
+            <div id="resDecision" class="demo-decision text-good">—</div>
+            <p id="resReason" class="small muted"></p>
+            <p id="resProvenance" class="small muted"></p>
+
+            <div class="demo-override">
+              <input
+                id="overrideReason"
+                class="text-input"
+                type="text"
+                maxlength="200"
+                placeholder="Optional feedback reason..."
+              />
+              <div class="btn-group">
+                <button type="button" id="markProdBtn" class="btn btn-good">Mark Productive</button>
+                <button type="button" id="markUnprodBtn" class="btn btn-bad">Mark Unproductive</button>
+              </div>
+              <p id="feedbackMsg" class="small muted"></p>
+            </div>
+          </div>
+        </div>
+
+        <details class="json-details">
+          <summary class="small muted">View Raw Shared Contract JSON (<code>schema_version: 1.0</code>)</summary>
+          <pre id="rawJson" class="json-pre"></pre>
+        </details>
+      </section>
+
+      <section class="card">
+        <div class="card-head">
+          <h2>Demo Run History (This Session)</h2>
+          <span id="demoCount" class="muted small">0 tested</span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Title</th>
+                <th>Category</th>
+                <th>Conf.</th>
+                <th>Personal Label</th>
+                <th>Source</th>
+              </tr>
+            </thead>
+            <tbody id="demoHistoryBody">
+              <tr>
+                <td colspan="5" class="muted">Enter a title or click a preset above to run a live prediction.</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <script src="/dashboard/static/demo.js"></script>
+  </body>
+</html>

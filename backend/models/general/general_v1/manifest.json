@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "model_version": "general_v1",
+  "model_name": "Calibrated(LinearSVC(C=1.0)+word(1,2)+char(3,4),method=sigmoid)",
+  "model_family": "Calibrated_LinearSVC",
+  "feature_mode": "title_only",
+  "excluded_columns": [
+    "channel_id",
+    "label_name",
+    "license",
+    "productivity_label",
+    "source_url",
+    "split",
+    "video_id"
+  ],
+  "params": {
+    "C": 1.0,
+    "vectorizer": "word(1,2)+char(3,4)",
+    "calibration": "sigmoid",
+    "calibration_cv": 5
+  },
+  "label_map": {
+    "0": "technical_education",
+    "1": "other_educational",
+    "2": "entertainment"
+  },
+  "dataset_id": "Rodrigo-Martin/productivity_enhancer_common_pile",
+  "dataset_license": "CC BY 4.0",
+  "dataset_sha256": "b562f7959bfb165218d3d5fd37372639ebc156c0e37508e05b15848627eb9d79",
+  "val_metrics": {
+    "accuracy": 0.9117,
+    "macro_f1": 0.9117,
+    "weighted_f1": 0.9117,
+    "log_loss": 0.2466
+  },
+  "test_metrics": {
+    "accuracy": 0.885,
+    "macro_f1": 0.8848,
+    "weighted_f1": 0.8848,
+    "log_loss": 0.2623
+  },
+  "pipeline_file": "pipeline.joblib",
+  "pipeline_sha256": "abc4d73d0a2d2b17e1ea2841508745cee54bdd0b0231e6abbee44ab80e75780e",
+  "pipeline_size_bytes": 3164489,
+  "sklearn_version": "1.6.1",
+  "python_version": "3.10.9",
+  "created_at_utc": "2026-12-25T13:24:12.849139+00:00"
+}

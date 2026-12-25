@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "description": "Personal productivity rules layered on top of the 3-class General Content Model. Keeps objective content category separate from personal productivity.",
+  "confidence_threshold": 0.60,
+  "category_defaults": {
+    "technical_education": "productive",
+    "other_educational": "uncertain",
+    "entertainment": "unproductive"
+  },
+  "force_unproductive_keywords": [
+    "shorts",
+    "reels",
+    "motivation",
+    "motivational",
+    "sigma",
+    "hustle",
+    "morning routine",
+    "cooking",
+    "recipe",
+    "baking",
+    "homemade",
+    "vlog",
+    "prank",
+    "highlights",
+    "cricket highlights",
+    "ipl",
+    "f1 highlights",
+    "gameplay",
+    "trailer",
+    "meme",
+    "podcast clips"
+  ],
+  "force_productive_keywords": [
+    "python tutorial",
+    "machine learning",
+    "deep learning",
+    "system design",
+    "data structures",
+    "algorithms",
+    "leetcode",
+    "fastapi",
+    "django",
+    "react tutorial",
+    "sql tutorial",
+    "pytorch",
+    "scikit-learn",
+    "full course"
+  ],
+  "retraining": {
+    "min_confirmed_examples": 30,
+    "min_per_class": 10,
+    "max_macro_f1_regression": 0.0
+  }
+}

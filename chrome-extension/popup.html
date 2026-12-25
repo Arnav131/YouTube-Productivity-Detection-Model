@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kuro YouTube Monitor</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="container">
+      <header class="header">
+        <div>
+          <h1>Kuro Monitor</h1>
+          <p class="subtitle">Local-first YouTube classifier</p>
+        </div>
+        <label class="toggle" title="Enable or disable YouTube monitoring">
+          <input type="checkbox" id="monitorToggle" checked />
+          <span class="slider"></span>
+        </label>
+      </header>
+
+      <section class="status-row">
+        <span id="backendBadge" class="badge badge-neutral">Checking API...</span>
+        <span id="queueBadge" class="muted"></span>
+      </section>
+
+      <section id="videoCard" class="card hidden">
+        <div class="label-row">
+          <span id="categoryBadge" class="badge badge-neutral">—</span>
+          <span id="confidenceText" class="muted">—</span>
+        </div>
+        <h2 id="videoTitle" class="video-title">—</h2>
+        <p id="videoMeta" class="muted small">—</p>
+
+        <div class="decision-box">
+          <div>
+            <span class="small muted">Personal productivity</span>
+            <div id="decisionLabel" class="decision-value">—</div>
+          </div>
+          <div class="right">
+            <span class="small muted">Active watch</span>
+            <div id="activeTime" class="decision-value">0s</div>
+          </div>
+        </div>
+        <p id="decisionReason" class="muted small"></p>
+
+        <div id="feedbackBanner" class="feedback-banner hidden">
+          Uncertain video — confirm how you classify this!
+        </div>
+
+        <input
+          id="reasonInput"
+          type="text"
+          maxlength="200"
+          placeholder="Optional reason (e.g. Relevant to AI project)"
+        />
+        <div class="btn-row">
+          <button id="btnProductive" class="btn btn-good">Productive</button>
+          <button id="btnUnproductive" class="btn btn-bad">Unproductive</button>
+        </div>
+        <p id="feedbackStatus" class="status-msg small"></p>
+      </section>
+
+      <section id="emptyState" class="card muted center">
+        Open any YouTube video while monitoring is enabled to see its classification.
+      </section>
+
+      <footer class="footer small muted">
+        <span>No screenshots • No keystrokes</span>
+        <a href="http://127.0.0.1:8000/docs" target="_blank" rel="noreferrer">API Docs</a>
+      </footer>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

@@ -1,0 +1,33 @@
+{
+  "manifest_version": 3,
+  "name": "Kuro YouTube Productivity Monitor",
+  "version": "0.4.0",
+  "description": "Local-first YouTube content classifier & active playback tracker connected to your local FastAPI backend (no screen recording, no unrelated browsing).",
+  "permissions": [
+    "storage"
+  ],
+  "host_permissions": [
+    "*://*.youtube.com/*",
+    "http://127.0.0.1:8000/*",
+    "http://localhost:8000/*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://*.youtube.com/*"
+      ],
+      "js": [
+        "tracker.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Kuro YouTube Monitor"
+  }
+}
