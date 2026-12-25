@@ -40,7 +40,7 @@ def _require_localhost(request: Request) -> None:
         )
     expected_token = get_local_admin_token()
     if expected_token:
-        provided = request.headers.get("X-Kuro-Admin-Token", "")
+        provided = request.headers.get("X-Admin-Token", "")
         if provided != expected_token:
             raise HTTPException(status_code=403, detail="Invalid local admin token.")
 

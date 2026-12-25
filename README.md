@@ -1,10 +1,10 @@
-# Kuro YouTube Productivity Intelligence (`kuro_youtube_model`)
+# YouTube Productivity Intelligence System
 
 A **local-first YouTube Productivity Monitoring & Content Classification System** powered by traditional Machine Learning (`TF-IDF Word+Char FeatureUnion + Calibrated LinearSVC`), a **Personal Policy Engine**, a **Continuous Personal Binary Learning Pipeline** (with golden-holdout regression gating & rollback), a **FastAPI backend**, a **Chrome / Brave Manifest V3 extension**, and an **offline-first Live Demo & Analytics Dashboard**.
 
 Built as **both**:
 1. A **standalone, reproducible ML portfolio project** with `147` tracked experiments, channel-separated validation, calibrated probabilities, automated tests (`27` Python + `4` JS), and full documentation.
-2. The **pluggable YouTube classifier module** for **Productivy (Kuro Phase 2)** via a versioned JSON contract (`schema_version: "1.0"`).
+2. A **pluggable YouTube classifier module** that can integrate into any external desktop productivity application via a versioned JSON contract (`schema_version: "1.0"`).
 
 ---
 
@@ -30,7 +30,7 @@ flowchart LR
     API --> STORE["Append-Only JSONL Stores<br/>predictions / sessions / feedback / unverified"]
     STORE --> RETRAIN["Controlled Retraining Pipeline<br/>Gate + Golden Holdout + Rollback"]
     RETRAIN --> POL
-    API -.->|"Shared JSON Contract v1"| KURO["Productivy Kuro Phase 2<br/>EnsembleProductivityAuditor"]
+    API -.->|"Shared JSON Contract v1"| APP["External Productivity App<br/>EnsembleProductivityAuditor"]
 ```
 
 ---
@@ -236,7 +236,7 @@ Personal productivity decisions follow a strict precedence order (`backend/ml/po
 **Windows PowerShell:**
 ```powershell
 git clone <YOUR_GITHUB_REPO_URL>
-cd kuro_youtube_model
+cd YouTube-Productivity-Detection-Model
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 pip install -r requirements.txt
@@ -245,7 +245,7 @@ pip install -r requirements.txt
 **macOS / Linux:**
 ```bash
 git clone <YOUR_GITHUB_REPO_URL>
-cd kuro_youtube_model
+cd YouTube-Productivity-Detection-Model
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
@@ -319,7 +319,7 @@ curl -X POST http://127.0.0.1:8000/api/v1/youtube/classify \
 2. Open `chrome://extensions` (or `brave://extensions`).
 3. Enable **Developer mode** → click **Load unpacked**.
 4. Select the `chrome-extension/` folder.
-5. Open any YouTube video and click **Kuro Monitor**.
+5. Open any YouTube video and click **YouTube Productivity Monitor**.
 
 ### 6. Run All Automated Tests
 
@@ -364,7 +364,7 @@ Latest verified result: **`27 passed, 1 warning`** (Python) and **`4 pass, 0 fai
 - [Dataset & EDA Report](docs/dataset.md)
 - [ML Experiments & Hinglish Notes](docs/ml_experiments.md)
 - [API Documentation](docs/api_documentation.md)
-- [Productivy Kuro Phase 2 Integration Contract](docs/kuro_integration.md)
+- [External Integration Contract](docs/integration_contract.md)
 - [Development Log & Task Tracker](docs/development_log.md)
 - [Testing Report](docs/testing_report.md)
 
@@ -375,7 +375,7 @@ Latest verified result: **`27 passed, 1 warning`** (Python) and **`4 pass, 0 fai
 - Original training set is English-only; Hinglish/regional titles depend on personal feedback until `general_v2` expands data.
 - Split broad `other_educational` into finer categories (`cooking_food`, `motivation_self_help`, `fitness_health`, `finance_business`, `academics_non_stem`).
 - Add lightweight local sentence embeddings (`all-MiniLM-L6-v2` + linear head) once personal feedback exceeds `200–500+` confirmed examples to better capture paraphrased titles.
-- Integrate this `v1` JSON contract into **Productivy Kuro Phase 2** (`EnsembleProductivityAuditor`).
+- Integrate this `v1` JSON contract into a broader desktop productivity monitoring application (`EnsembleProductivityAuditor`).
 
 ## License
 

@@ -1,12 +1,12 @@
-# Productivy Kuro Phase 2 Integration Contract
+# External Application Integration Contract
 
-This standalone repository (`kuro_youtube_model`) serves as the YouTube classifier backend/module consumed by **Productivy (`d:\ML_PROJECTS\new project for ui`, branch `feat/kuro-v2`)**.
+This standalone repository (**YouTube Productivity Intelligence System**) serves as a pluggable YouTube classification service/module that can be consumed by any desktop productivity application.
 
-## Recommended Integration Mode: Hybrid Local-First (`Option C`)
+## Recommended Integration Mode: Hybrid Local-First
 
-- Productivy's Render backend runs on the free tier without `scikit-learn`/`pandas`/`numpy` dependencies.
-- `kuro_youtube_model` runs locally on `127.0.0.1:8000` (keeping personal viewing history and retraining on the user's PC).
-- The Chrome extension / Productivy Windows desktop agent forwards classified YouTube predictions using the **Shared JSON Contract (`v1`)** below.
+- Host applications running on constrained free-tier cloud plans do **not** need to bundle `scikit-learn`/`pandas`/`numpy`.
+- This service runs locally on `127.0.0.1:8000` (keeping personal viewing history and continuous retraining strictly on the user's PC).
+- A browser extension or desktop companion agent forwards classified YouTube predictions using the **Shared JSON Contract (`v1`)** below.
 - An optional local `.joblib` adapter can load `backend/models/general/general_v1/pipeline.joblib` directly on self-hosted deployments with sufficient RAM.
 
 ## Shared JSON Contract (`schema_version: "1.0"`)

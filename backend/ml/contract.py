@@ -1,5 +1,5 @@
 """
-Reusable v1 classification contract exported for Productivy Kuro Phase 2.
+Reusable v1 classification contract exported for external app integration.
 
 Both the FastAPI endpoint (POST /api/v1/youtube/classify) and any external
 caller importing this module produce the exact same JSON schema.

@@ -15,9 +15,9 @@ def isolated_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     real_policy = Path(__file__).resolve().parents[1] / "config" / "personal_policy.json"
     policy_path.write_text(real_policy.read_text(encoding="utf-8"), encoding="utf-8")
 
-    monkeypatch.setenv("KURO_YT_DATA_DIR", str(data_dir))
-    monkeypatch.setenv("KURO_YT_POLICY_PATH", str(policy_path))
-    monkeypatch.delenv("KURO_YT_ADMIN_TOKEN", raising=False)
+    monkeypatch.setenv("YT_PROD_DATA_DIR", str(data_dir))
+    monkeypatch.setenv("YT_PROD_POLICY_PATH", str(policy_path))
+    monkeypatch.delenv("YT_PROD_ADMIN_TOKEN", raising=False)
     return TestClient(app), data_dir, policy_path
 
 

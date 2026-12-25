@@ -1,6 +1,6 @@
 """
 Pydantic v2 request/response schemas implementing the shared v1 contract
-between kuro_youtube_model and Productivy Kuro Phase 2.
+between YouTube Productivity Intelligence System and external desktop apps.
 """
 
 from __future__ import annotations

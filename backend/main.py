@@ -29,7 +29,7 @@ app.add_middleware(
     allow_origin_regex=r"^(chrome-extension://.*|https?://(127\.0\.0\.1|localhost)(:\d+)?)$",
     allow_credentials=True,
     allow_methods=["GET", "POST", "OPTIONS"],
-    allow_headers=["Content-Type", "X-Kuro-Admin-Token"],
+    allow_headers=["Content-Type", "X-Admin-Token"],
 )
 
 app.include_router(classification.router)

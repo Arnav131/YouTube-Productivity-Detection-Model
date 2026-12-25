@@ -1,6 +1,6 @@
 {
   "manifest_version": 3,
-  "name": "Kuro YouTube Productivity Monitor",
+  "name": "YouTube Productivity Monitor",
   "version": "0.4.0",
   "description": "Local-first YouTube content classifier & active playback tracker connected to your local FastAPI backend (no screen recording, no unrelated browsing).",
   "permissions": [
@@ -28,6 +28,6 @@
   ],
   "action": {
     "default_popup": "popup.html",
-    "default_title": "Kuro YouTube Monitor"
+    "default_title": "YouTube Productivity Monitor"
   }
 }

@@ -10,8 +10,8 @@ from backend.main import app
 @pytest.fixture()
 def isolated_analytics(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     data_dir = tmp_path / "data"
-    monkeypatch.setenv("KURO_YT_DATA_DIR", str(data_dir))
-    monkeypatch.setenv("KURO_YT_PERSONAL_MODELS_DIR", str(tmp_path / "personal_models"))
+    monkeypatch.setenv("YT_PROD_DATA_DIR", str(data_dir))
+    monkeypatch.setenv("YT_PROD_PERSONAL_MODELS_DIR", str(tmp_path / "personal_models"))
     return TestClient(app), data_dir
 
 
@@ -31,7 +31,7 @@ def test_dashboard_serves_offline_html_and_root_links_it(isolated_analytics):
     html = client.get("/dashboard")
     assert html.status_code == 200
     text = html.text
-    assert "Kuro YouTube Intelligence" in text
+    assert "YouTube Productivity Intelligence" in text
     # Zero external CDN dependencies
     assert "https://cdn" not in text
     assert "http://cdn" not in text

@@ -181,23 +181,23 @@ async function handleHealth() {
 chrome.runtime.onMessage.addListener((message, _sender, sendResponse) => {
   if (!message || !message.type) return false;
 
-  if (message.type === "KURO_CLASSIFY") {
+  if (message.type === "YTP_CLASSIFY") {
     handleClassify(message.payload).then(sendResponse);
     return true;
   }
-  if (message.type === "KURO_EVENT") {
+  if (message.type === "YTP_EVENT") {
     handleEvent(message.payload).then(sendResponse);
     return true;
   }
-  if (message.type === "KURO_FEEDBACK") {
+  if (message.type === "YTP_FEEDBACK") {
     handleFeedback(message.payload).then(sendResponse);
     return true;
   }
-  if (message.type === "KURO_HEALTH") {
+  if (message.type === "YTP_HEALTH") {
     handleHealth().then(sendResponse);
     return true;
   }
-  if (message.type === "KURO_SET_ENABLED") {
+  if (message.type === "YTP_SET_ENABLED") {
     chrome.storage.local.set({ monitoringEnabled: Boolean(message.enabled) }).then(() => {
       sendResponse({ ok: true, monitoringEnabled: Boolean(message.enabled) });
     });

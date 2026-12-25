@@ -1,8 +1,8 @@
-# Architecture — Kuro YouTube Productivity Intelligence
+# Architecture — YouTube Productivity Intelligence System
 
 ## Overview
 
-The system is structured into four independent local layers, plus a clean versioned JSON contract (`v1`) for integration with Productivy's Kuro Phase 2 ensemble auditor.
+The system is structured into four independent local layers, plus a clean versioned JSON contract (`v1`) for integration with any external desktop productivity application.
 
 ```mermaid
 flowchart LR
@@ -13,7 +13,7 @@ flowchart LR
     STORE --> RETRAIN["Controlled Retraining Pipeline<br/>Gate + Version Archive + Rollback"]
     RETRAIN --> POL
     API --> DASH["Local Analytics Dashboard"]
-    API -.->|"Shared JSON Contract v1"| KURO["Productivy Kuro Phase 2<br/>EnsembleProductivityAuditor"]
+    API -.->|"Shared JSON Contract v1"| APP["External Productivity App<br/>EnsembleProductivityAuditor"]
 ```
 
 ## Non-Negotiable Boundaries

@@ -9,10 +9,10 @@ from backend.main import app
 
 @pytest.fixture()
 def isolated_client(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("KURO_YT_DATA_DIR", str(tmp_path / "data"))
-    monkeypatch.setenv("KURO_YT_PERSONAL_MODELS_DIR", str(tmp_path / "personal_models"))
-    monkeypatch.delenv("KURO_YT_ADMIN_TOKEN", raising=False)
-    monkeypatch.delenv("KURO_YT_GENERAL_MODELS_DIR", raising=False)
+    monkeypatch.setenv("YT_PROD_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("YT_PROD_PERSONAL_MODELS_DIR", str(tmp_path / "personal_models"))
+    monkeypatch.delenv("YT_PROD_ADMIN_TOKEN", raising=False)
+    monkeypatch.delenv("YT_PROD_GENERAL_MODELS_DIR", raising=False)
     return TestClient(app), tmp_path / "data"
 
 
@@ -231,8 +231,8 @@ def test_invalid_inputs_return_422(isolated_client):
 
 
 def test_missing_model_returns_503(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setenv("KURO_YT_DATA_DIR", str(tmp_path / "data"))
-    monkeypatch.setenv("KURO_YT_GENERAL_MODELS_DIR", str(tmp_path / "empty_models"))
+    monkeypatch.setenv("YT_PROD_DATA_DIR", str(tmp_path / "data"))
+    monkeypatch.setenv("YT_PROD_GENERAL_MODELS_DIR", str(tmp_path / "empty_models"))
     client = TestClient(app)
 
     h = client.get("/health").json()
@@ -255,14 +255,14 @@ def test_training_endpoint_localhost_token_and_threshold_gate(isolated_client, m
     assert r.json()["status"] == "skipped_insufficient_feedback"
 
     # Admin token enforcement when configured
-    monkeypatch.setenv("KURO_YT_ADMIN_TOKEN", "secret-local-token")
+    monkeypatch.setenv("YT_PROD_ADMIN_TOKEN", "secret-local-token")
     r_denied = client.post("/api/v1/training/retrain", json={"force": False})
     assert r_denied.status_code == 403
 
     r_ok = client.post(
         "/api/v1/training/retrain",
         json={"force": False},
-        headers={"X-Kuro-Admin-Token": "secret-local-token"},
+        headers={"X-Admin-Token": "secret-local-token"},
     )
     assert r_ok.status_code == 200
 
@@ -270,7 +270,7 @@ def test_training_endpoint_localhost_token_and_threshold_gate(isolated_client, m
     rb = client.post(
         "/api/v1/training/rollback",
         json={},
-        headers={"X-Kuro-Admin-Token": "secret-local-token"},
+        headers={"X-Admin-Token": "secret-local-token"},
     )
     assert rb.status_code == 200
     assert rb.json()["status"] == "no_personal_model_version"

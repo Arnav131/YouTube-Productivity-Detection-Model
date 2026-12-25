@@ -2,13 +2,13 @@
  * Content script injected on *://*.youtube.com/*
  * - Detects YouTube SPA navigation (yt-navigate-finish, popstate, URL fallback)
  * - Extracts metadata (video_id, title, channel, short description, duration)
- * - Tracks true active playback duration via KuroTracker.PlaybackSessionTracker
+ * - Tracks true active playback duration via YtProductivityTracker.PlaybackSessionTracker
  * - Never records screenshots, keystrokes, passwords, or non-YouTube pages.
  */
 (function () {
   "use strict";
 
-  const { extractVideoId, PlaybackSessionTracker } = globalThis.KuroTracker;
+  const { extractVideoId, PlaybackSessionTracker } = globalThis.YtProductivityTracker;
   const tracker = new PlaybackSessionTracker();
 
   let monitoringEnabled = true;
@@ -67,7 +67,7 @@
     const snap = tracker.buildSnapshot(Date.now(), finalState);
     if (!snap || snap.watch_seconds <= 0) return;
 
-    await safeSendMessage({ type: "KURO_EVENT", payload: snap });
+    await safeSendMessage({ type: "YTP_EVENT", payload: snap });
     // Reset window so periodic flushes do not double-count activeSeconds
     if (finalState !== "ended") {
       tracker.activeSeconds = 0;
@@ -87,7 +87,7 @@
     lastClassifiedVideoId = tracker.videoId;
 
     await safeSendMessage({
-      type: "KURO_CLASSIFY",
+      type: "YTP_CLASSIFY",
       payload: {
         video_id: tracker.videoId,
         title: meta.title,
@@ -227,7 +227,7 @@
 
   // Expose live playback seconds for popup polling
   chrome.runtime.onMessage.addListener((msg, _sender, sendResponse) => {
-    if (msg && msg.type === "KURO_GET_ACTIVE_STATE") {
+    if (msg && msg.type === "YTP_GET_ACTIVE_STATE") {
       sendResponse({
         videoId: tracker.videoId,
         activeSeconds: Math.round(tracker.activeSeconds),

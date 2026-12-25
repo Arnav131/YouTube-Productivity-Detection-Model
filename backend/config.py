@@ -13,7 +13,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 
-APP_NAME = "Kuro YouTube Productivity Intelligence API"
+APP_NAME = "YouTube Productivity Intelligence API"
 APP_VERSION = "0.3.0"
 SCHEMA_VERSION = "1.0"
 
@@ -24,7 +24,7 @@ LOOPBACK_HOSTS = frozenset({"127.0.0.1", "::1", "localhost", "testclient"})
 
 
 def get_data_dir() -> Path:
-    override = os.getenv("KURO_YT_DATA_DIR")
+    override = os.getenv("YT_PROD_DATA_DIR")
     return Path(override) if override else ROOT / "data"
 
 
@@ -41,21 +41,21 @@ def get_processed_dir() -> Path:
 
 
 def get_models_general_dir() -> Path:
-    override = os.getenv("KURO_YT_GENERAL_MODELS_DIR")
+    override = os.getenv("YT_PROD_GENERAL_MODELS_DIR")
     return Path(override) if override else ROOT / "backend" / "models" / "general"
 
 
 def get_models_personal_dir() -> Path:
-    override = os.getenv("KURO_YT_PERSONAL_MODELS_DIR")
+    override = os.getenv("YT_PROD_PERSONAL_MODELS_DIR")
     return Path(override) if override else ROOT / "backend" / "models" / "personal"
 
 
 def get_policy_path() -> Path:
-    override = os.getenv("KURO_YT_POLICY_PATH")
+    override = os.getenv("YT_PROD_POLICY_PATH")
     return Path(override) if override else ROOT / "config" / "personal_policy.json"
 
 
 def get_local_admin_token() -> str | None:
     """Optional extra token required for /training/retrain and /training/rollback."""
-    val = os.getenv("KURO_YT_ADMIN_TOKEN", "").strip()
+    val = os.getenv("YT_PROD_ADMIN_TOKEN", "").strip()
     return val or None

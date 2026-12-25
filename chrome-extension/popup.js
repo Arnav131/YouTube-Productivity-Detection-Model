@@ -79,7 +79,7 @@
     chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
       const tab = tabs && tabs[0];
       if (!tab || !tab.id || !tab.url || !tab.url.includes("youtube.com")) return;
-      chrome.tabs.sendMessage(tab.id, { type: "KURO_GET_ACTIVE_STATE" }, (resp) => {
+      chrome.tabs.sendMessage(tab.id, { type: "YTP_GET_ACTIVE_STATE" }, (resp) => {
         if (chrome.runtime.lastError || !resp) return;
         activeTime.textContent = formatSeconds(resp.activeSeconds);
       });
@@ -91,7 +91,7 @@
     feedbackStatus.textContent = "Saving feedback...";
     chrome.runtime.sendMessage(
       {
-        type: "KURO_FEEDBACK",
+        type: "YTP_FEEDBACK",
         payload: {
           video_id: currentPrediction.video_id,
           user_label: userLabel,
@@ -122,7 +122,7 @@
   }
 
   function loadState() {
-    chrome.runtime.sendMessage({ type: "KURO_HEALTH" }, (resp) => {
+    chrome.runtime.sendMessage({ type: "YTP_HEALTH" }, (resp) => {
       if (!resp) {
         backendBadge.textContent = "Backend Offline";
         backendBadge.className = "badge badge-bad";
@@ -145,7 +145,7 @@
 
   toggleEl.addEventListener("change", () => {
     chrome.runtime.sendMessage({
-      type: "KURO_SET_ENABLED",
+      type: "YTP_SET_ENABLED",
       enabled: toggleEl.checked,
     });
   });

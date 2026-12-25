@@ -29,8 +29,8 @@ Interactive OpenAPI docs: `http://127.0.0.1:8000/docs`
 | `POST` | `/api/v1/policy/threshold` | Update active-learning confidence threshold (`0.30–0.95`) | **Strict loopback + optional token** |
 | `POST` | `/api/v1/training/export-personal` | Export deduplicated `personal_train.{parquet,jsonl}` (golden-isolated) | **Strict loopback + optional token** |
 | `POST` | `/api/v1/training/golden-test` | Append manually verified item to untouched `golden_test.jsonl` | **Strict loopback + optional token** |
-| `POST` | `/api/v1/training/retrain` | Controlled personal model retrain (threshold-gated) | **Strict loopback + optional `X-Kuro-Admin-Token`** |
-| `POST` | `/api/v1/training/rollback` | Roll back personal model version | **Strict loopback + optional `X-Kuro-Admin-Token`** |
+| `POST` | `/api/v1/training/retrain` | Controlled personal model retrain (threshold-gated) | **Strict loopback + optional `X-Admin-Token`** |
+| `POST` | `/api/v1/training/rollback` | Roll back personal model version | **Strict loopback + optional `X-Admin-Token`** |
 
 ## Policy Engine Precedence
 

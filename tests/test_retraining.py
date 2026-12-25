@@ -14,9 +14,9 @@ from backend.ml.personal_model import get_personal_predictor, retrain_personal_m
 def isolated_retrain_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
     data_dir = tmp_path / "data"
     personal_models_dir = tmp_path / "personal_models"
-    monkeypatch.setenv("KURO_YT_DATA_DIR", str(data_dir))
-    monkeypatch.setenv("KURO_YT_PERSONAL_MODELS_DIR", str(personal_models_dir))
-    monkeypatch.delenv("KURO_YT_ADMIN_TOKEN", raising=False)
+    monkeypatch.setenv("YT_PROD_DATA_DIR", str(data_dir))
+    monkeypatch.setenv("YT_PROD_PERSONAL_MODELS_DIR", str(personal_models_dir))
+    monkeypatch.delenv("YT_PROD_ADMIN_TOKEN", raising=False)
     get_personal_predictor().invalidate()
     yield TestClient(app), data_dir, personal_models_dir
     get_personal_predictor().invalidate()
